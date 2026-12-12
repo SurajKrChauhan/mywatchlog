@@ -219,13 +219,107 @@ background-size:180% 180%,100% 100%;animation:auroraSheen 24s ease-in-out infini
  .search{width:100%;min-width:0;padding:10px 11px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+\n
+/* White crystal-glass theme + two-tone wordmark */
+:root{--bg:#edf3f9;--panel:rgba(255,255,255,.68);--panel2:rgba(255,255,255,.82);--line:rgba(110,139,174,.22);--text:#172337;--muted:#64748b;--accent:#16865b;--accent2:#b8f3d5}
+html,body{background:#edf3f9;color:#172337}
+body{background:linear-gradient(135deg,#f6f9fd 0%,#eaf2fb 48%,#f2f7f8 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:-22%;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 38% 32% at 13% 17%,rgba(89,190,255,.22),transparent 72%),
+radial-gradient(ellipse 36% 34% at 83% 16%,rgba(163,143,255,.2),transparent 72%),
+radial-gradient(ellipse 38% 36% at 73% 83%,rgba(100,220,180,.2),transparent 72%),
+radial-gradient(ellipse 32% 32% at 15% 82%,rgba(255,164,196,.15),transparent 72%);
+filter:blur(48px) saturate(115%);animation:whiteGlassFlow 34s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 34%,rgba(255,255,255,.12) 67%,transparent);opacity:.7}
+@keyframes whiteGlassFlow{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}50%{transform:translate3d(1.5%,1%,0) scale(1.05)}100%{transform:translate3d(-.5%,1.5%,0) scale(1.02)}}
+.brand,.top-brand-name{color:#172337}
+.brand-my,.top-brand-name .brand-my{color:#e53945!important;background:none!important;-webkit-text-fill-color:#e53945}
+.brand-w,.top-brand-name .brand-w{color:#159b68!important;background:none!important;-webkit-text-fill-color:#159b68}
+.brand-rest,.top-brand-name .brand-rest{color:#172337!important;background:none!important;-webkit-text-fill-color:#172337}
+.sidebar{background:rgba(255,255,255,.62);border-right:1px solid rgba(119,148,182,.22);box-shadow:inset -1px 0 rgba(255,255,255,.9),12px 0 45px rgba(69,95,128,.07);backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%)}
+.nav button{color:#53647a}
+.nav button:hover{background:rgba(20,137,98,.09);color:#11744f}
+.nav button.active{background:linear-gradient(110deg,rgba(27,164,111,.14),rgba(255,255,255,.3));border-color:rgba(22,145,99,.18);box-shadow:inset 3px 0 #159b68;color:#11744f}
+.nav button[data-page=home],.nav button[data-page=home].active{background:linear-gradient(135deg,#c9f5df,#9de6c0);color:#125b40;box-shadow:0 8px 22px rgba(27,153,104,.15)}
+.eyebrow,.side-bottom{color:#718198}
+.side-bottom{border-top-color:rgba(110,139,174,.2)}
+.top-brand .crumb{color:#718198}
+.search,.toolbar select,.mini{color:#26364d;background:rgba(255,255,255,.62);border:1px solid rgba(125,153,185,.25);box-shadow:inset 0 1px rgba(255,255,255,.9),0 8px 24px rgba(77,104,139,.06);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.search::placeholder{color:#8998aa}
+.search:focus{border-color:rgba(21,155,104,.55);box-shadow:0 0 0 4px rgba(21,155,104,.09)}
+.stat{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(80,105,137,.09),inset 0 1px rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.stat small{color:#718198}
+.stat strong{color:#172337}
+.section-head h2,.page-title{color:#172337}
+.section-head p,.page-desc,.meta{color:#718198}
+.btn{background:rgba(255,255,255,.72);border-color:rgba(116,146,180,.24);color:#24364e;box-shadow:0 7px 22px rgba(75,103,139,.07)}
+.btn.primary{background:linear-gradient(135deg,#c8f4dd,#a6e8c6);border-color:rgba(27,153,104,.22);color:#125b40}
+.tab{color:#64748b;border-color:rgba(116,146,180,.25);background:rgba(255,255,255,.48)}
+.tab.active{background:#bcefd5;border-color:#a4e4c3;color:#125b40}
+.empty{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border-color:rgba(255,255,255,.9);color:#718198;box-shadow:0 12px 30px rgba(80,105,137,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.empty b{color:#172337}
+.poster{border-color:rgba(255,255,255,.85);box-shadow:0 12px 28px rgba(47,67,94,.16)}
+.movie h3{color:#172337}
+.quick{background:rgba(20,31,49,.78)}
+.rating{background:rgba(20,31,49,.78);color:#d5f5a6}
+.hero{border-color:rgba(255,255,255,.75);box-shadow:0 24px 65px rgba(47,67,94,.17)}
+.toast{background:#bcefd5;color:#125b40}
+@media(max-width:760px){.sidebar{background:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.95);box-shadow:0 -10px 35px rgba(74,100,135,.12);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+\n
+/* White crystal-glass theme + two-tone wordmark */
+:root{--bg:#edf3f9;--panel:rgba(255,255,255,.68);--panel2:rgba(255,255,255,.82);--line:rgba(110,139,174,.22);--text:#172337;--muted:#64748b;--accent:#16865b;--accent2:#b8f3d5}
+html,body{background:#edf3f9;color:#172337}
+body{background:linear-gradient(135deg,#f6f9fd 0%,#eaf2fb 48%,#f2f7f8 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:-22%;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 38% 32% at 13% 17%,rgba(89,190,255,.22),transparent 72%),
+radial-gradient(ellipse 36% 34% at 83% 16%,rgba(163,143,255,.2),transparent 72%),
+radial-gradient(ellipse 38% 36% at 73% 83%,rgba(100,220,180,.2),transparent 72%),
+radial-gradient(ellipse 32% 32% at 15% 82%,rgba(255,164,196,.15),transparent 72%);
+filter:blur(48px) saturate(115%);animation:whiteGlassFlow 34s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 34%,rgba(255,255,255,.12) 67%,transparent);opacity:.7}
+@keyframes whiteGlassFlow{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}50%{transform:translate3d(1.5%,1%,0) scale(1.05)}100%{transform:translate3d(-.5%,1.5%,0) scale(1.02)}}
+.brand,.top-brand-name{color:#172337}
+.brand-my,.top-brand-name .brand-my{color:#e53945!important;background:none!important;-webkit-text-fill-color:#e53945}
+.brand-w,.top-brand-name .brand-w{color:#159b68!important;background:none!important;-webkit-text-fill-color:#159b68}
+.brand-rest,.top-brand-name .brand-rest{color:#172337!important;background:none!important;-webkit-text-fill-color:#172337}
+.sidebar{background:rgba(255,255,255,.62);border-right:1px solid rgba(119,148,182,.22);box-shadow:inset -1px 0 rgba(255,255,255,.9),12px 0 45px rgba(69,95,128,.07);backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%)}
+.nav button{color:#53647a}
+.nav button:hover{background:rgba(20,137,98,.09);color:#11744f}
+.nav button.active{background:linear-gradient(110deg,rgba(27,164,111,.14),rgba(255,255,255,.3));border-color:rgba(22,145,99,.18);box-shadow:inset 3px 0 #159b68;color:#11744f}
+.nav button[data-page=home],.nav button[data-page=home].active{background:linear-gradient(135deg,#c9f5df,#9de6c0);color:#125b40;box-shadow:0 8px 22px rgba(27,153,104,.15)}
+.eyebrow,.side-bottom{color:#718198}
+.side-bottom{border-top-color:rgba(110,139,174,.2)}
+.top-brand .crumb{color:#718198}
+.search,.toolbar select,.mini{color:#26364d;background:rgba(255,255,255,.62);border:1px solid rgba(125,153,185,.25);box-shadow:inset 0 1px rgba(255,255,255,.9),0 8px 24px rgba(77,104,139,.06);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.search::placeholder{color:#8998aa}
+.search:focus{border-color:rgba(21,155,104,.55);box-shadow:0 0 0 4px rgba(21,155,104,.09)}
+.stat{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(80,105,137,.09),inset 0 1px rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.stat small{color:#718198}
+.stat strong{color:#172337}
+.section-head h2,.page-title{color:#172337}
+.section-head p,.page-desc,.meta{color:#718198}
+.btn{background:rgba(255,255,255,.72);border-color:rgba(116,146,180,.24);color:#24364e;box-shadow:0 7px 22px rgba(75,103,139,.07)}
+.btn.primary{background:linear-gradient(135deg,#c8f4dd,#a6e8c6);border-color:rgba(27,153,104,.22);color:#125b40}
+.tab{color:#64748b;border-color:rgba(116,146,180,.25);background:rgba(255,255,255,.48)}
+.tab.active{background:#bcefd5;border-color:#a4e4c3;color:#125b40}
+.empty{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border-color:rgba(255,255,255,.9);color:#718198;box-shadow:0 12px 30px rgba(80,105,137,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.empty b{color:#172337}
+.poster{border-color:rgba(255,255,255,.85);box-shadow:0 12px 28px rgba(47,67,94,.16)}
+.movie h3{color:#172337}
+.quick{background:rgba(20,31,49,.78)}
+.rating{background:rgba(20,31,49,.78);color:#d5f5a6}
+.hero{border-color:rgba(255,255,255,.75);box-shadow:0 24px 65px rgba(47,67,94,.17)}
+.toast{background:#bcefd5;color:#125b40}
+@media(max-width:760px){.sidebar{background:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.95);box-shadow:0 -10px 35px rgba(74,100,135,.12);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
 \n</style></head>
 <body><div class="shell">
-<aside class="sidebar"><div class="brand" onclick="go('home')" style="cursor:pointer">mywatch<span>log</span><small style="font:500 9px 'DM Sans';color:#777;display:block;letter-spacing:2px;margin-top:4px">YOUR SCREEN LIFE, ORGANISED</small></div>
+<aside class="sidebar"><div class="brand" onclick="go('home')" style="cursor:pointer"><span class="brand-my">My</span><span class="brand-w">W</span><span class="brand-rest">atchLog</span><small style="font:500 9px 'DM Sans';color:#777;display:block;letter-spacing:2px;margin-top:4px">YOUR SCREEN LIFE, ORGANISED</small></div>
 <div class="eyebrow">Your space</div><nav class="nav" id="nav">
 <button data-page="discover"><span class="ico">⌕</span>Discover</button><button data-page="watchlist"><span class="ico">◷</span>Watchlist</button><button class="active" data-page="home"><span class="ico">⌂</span>Home</button><button data-page="watching"><span class="ico">◉</span>Watching</button><button data-page="watched"><span class="ico">✓</span>Watched</button><button data-page="favourites"><span class="ico">♡</span>Favourites</button>
 </nav><div class="side-bottom">A little home for everything you watch.<br>Built to keep your next story close.<br><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</div></aside>
-<main><div class="topbar"><div class="top-brand"><div class="top-brand-name">MyWatch<span>Log</span></div><div class="crumb" id="crumb">YOUR PERSONAL ENTERTAINMENT LIBRARY</div></div><div class="top-actions"><input class="search" id="search" placeholder="Search movies, anime, series…" aria-label="Search titles"></div></div>
+<main><div class="topbar"><div class="top-brand"><div class="top-brand-name"><span class="brand-my">My</span><span class="brand-w">W</span><span class="brand-rest">atchLog</span></div><div class="crumb" id="crumb">YOUR PERSONAL ENTERTAINMENT LIBRARY</div></div><div class="top-actions"><input class="search" id="search" placeholder="Search movies, anime, series…" aria-label="Search titles"></div></div>
 <section id="homePage">
 <div class="hero"><div class="hero-copy"><div class="kicker">Your watch journey starts here</div><h1>One place for<br>every story.</h1><p>Keep track of the films, anime and series you love — and never lose your next watch again.</p><button class="btn primary" onclick="go('discover')">Explore titles ↗</button></div></div>
 <div class="stats"><div class="stat"><small>In your library</small><strong id="statTotal">0</strong></div><div class="stat"><small>Watched titles</small><strong id="statWatched">0</strong></div><div class="stat"><small>On your watchlist</small><strong id="statList">0</strong></div><div class="stat"><small>Your favourites</small><strong id="statFav">0</strong></div></div>

@@ -141,13 +141,91 @@ linear-gradient(125deg,transparent 15%,rgba(255,255,255,.08) 42%,transparent 60%
 .stat,.hero,.poster,.empty,.sidebar,.search,.mini,.toolbar select{backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%)}
 @keyframes brandGlow{0%,100%{background-position:0% 50%;box-shadow:0 0 18px rgba(116,231,255,.18)}50%{background-position:100% 50%;box-shadow:0 0 26px rgba(166,139,255,.28)}}
 @media(max-width:760px){.brand-avatar{height:31px;min-height:31px;padding:0 11px;font-size:10px}}
+\n
+/* Premium aurora canvas + clean brand header */
+:root{--bg:#070b14;--panel:#111a29;--panel2:#182438;--line:rgba(177,202,238,.15);--text:#f3f7ff;--muted:#9aaac2}
+html{background:#070b14}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:#070b14}
+body:before{content:"";position:fixed;inset:-28%;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 34% 28% at 17% 22%,rgba(0,208,255,.28),transparent 72%),
+radial-gradient(ellipse 36% 30% at 82% 18%,rgba(128,88,255,.28),transparent 72%),
+radial-gradient(ellipse 34% 34% at 72% 82%,rgba(0,225,180,.2),transparent 72%),
+radial-gradient(ellipse 30% 30% at 18% 82%,rgba(244,76,164,.15),transparent 72%),
+radial-gradient(ellipse 42% 38% at 52% 48%,rgba(48,91,190,.17),transparent 75%);
+filter:blur(54px) saturate(125%);transform:translate3d(0,0,0);animation:auroraFlow 30s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+linear-gradient(115deg,transparent 0%,rgba(255,255,255,.018) 34%,transparent 48%,rgba(104,190,255,.025) 67%,transparent 82%),
+radial-gradient(ellipse at 50% 0%,rgba(117,161,255,.08),transparent 54%);
+background-size:180% 180%,100% 100%;animation:auroraSheen 24s ease-in-out infinite alternate;opacity:.9}
+@keyframes auroraFlow{0%{transform:translate3d(-2%,-1%,0) rotate(-3deg) scale(1)}50%{transform:translate3d(2%,1%,0) rotate(2deg) scale(1.07)}100%{transform:translate3d(-1%,2%,0) rotate(-1deg) scale(1.03)}}
+@keyframes auroraSheen{from{background-position:0% 30%,center}to{background-position:100% 70%,center}}
+.topbar{align-items:center;gap:24px;margin-bottom:34px}
+.top-brand{min-width:0;display:flex;flex-direction:column;gap:5px}
+.top-brand-name{font:700 21px/1 'Space Grotesk';letter-spacing:-.8px;color:#f4f7ff;white-space:nowrap}
+.top-brand-name span{background:linear-gradient(100deg,#78eaff,#a99aff 55%,#8ff0c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-brand .crumb{font-size:9px;letter-spacing:1.35px;white-space:nowrap}
+.top-actions{flex:1;justify-content:flex-end;min-width:0}
+.search{width:min(340px,100%);background:rgba(14,23,38,.62);border:1px solid rgba(181,211,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.055),0 8px 28px rgba(0,0,0,.12);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.sidebar{background:rgba(8,14,25,.76);border-right-color:rgba(177,202,238,.15);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}
+.stat{background:linear-gradient(145deg,rgba(28,43,64,.72),rgba(12,21,35,.72));border-color:rgba(184,213,255,.17);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.empty{background:linear-gradient(135deg,rgba(20,39,61,.64),rgba(23,25,52,.52),rgba(12,43,47,.45));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.toolbar select,.mini{background:rgba(17,29,47,.76);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.hero{box-shadow:0 28px 85px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.2)}
+@media(max-width:760px){
+ .topbar{gap:12px;margin-bottom:20px;align-items:center}
+ .top-brand{gap:4px}
+ .top-brand-name{font-size:17px}
+ .top-brand .crumb{font-size:7px;letter-spacing:.7px;white-space:normal;max-width:165px;line-height:1.35}
+ .top-actions{flex:1}
+ .search{width:100%;min-width:0;padding:10px 11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+\n
+/* Premium aurora canvas + clean brand header */
+:root{--bg:#070b14;--panel:#111a29;--panel2:#182438;--line:rgba(177,202,238,.15);--text:#f3f7ff;--muted:#9aaac2}
+html{background:#070b14}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:#070b14}
+body:before{content:"";position:fixed;inset:-28%;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 34% 28% at 17% 22%,rgba(0,208,255,.28),transparent 72%),
+radial-gradient(ellipse 36% 30% at 82% 18%,rgba(128,88,255,.28),transparent 72%),
+radial-gradient(ellipse 34% 34% at 72% 82%,rgba(0,225,180,.2),transparent 72%),
+radial-gradient(ellipse 30% 30% at 18% 82%,rgba(244,76,164,.15),transparent 72%),
+radial-gradient(ellipse 42% 38% at 52% 48%,rgba(48,91,190,.17),transparent 75%);
+filter:blur(54px) saturate(125%);transform:translate3d(0,0,0);animation:auroraFlow 30s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+linear-gradient(115deg,transparent 0%,rgba(255,255,255,.018) 34%,transparent 48%,rgba(104,190,255,.025) 67%,transparent 82%),
+radial-gradient(ellipse at 50% 0%,rgba(117,161,255,.08),transparent 54%);
+background-size:180% 180%,100% 100%;animation:auroraSheen 24s ease-in-out infinite alternate;opacity:.9}
+@keyframes auroraFlow{0%{transform:translate3d(-2%,-1%,0) rotate(-3deg) scale(1)}50%{transform:translate3d(2%,1%,0) rotate(2deg) scale(1.07)}100%{transform:translate3d(-1%,2%,0) rotate(-1deg) scale(1.03)}}
+@keyframes auroraSheen{from{background-position:0% 30%,center}to{background-position:100% 70%,center}}
+.topbar{align-items:center;gap:24px;margin-bottom:34px}
+.top-brand{min-width:0;display:flex;flex-direction:column;gap:5px}
+.top-brand-name{font:700 21px/1 'Space Grotesk';letter-spacing:-.8px;color:#f4f7ff;white-space:nowrap}
+.top-brand-name span{background:linear-gradient(100deg,#78eaff,#a99aff 55%,#8ff0c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-brand .crumb{font-size:9px;letter-spacing:1.35px;white-space:nowrap}
+.top-actions{flex:1;justify-content:flex-end;min-width:0}
+.search{width:min(340px,100%);background:rgba(14,23,38,.62);border:1px solid rgba(181,211,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.055),0 8px 28px rgba(0,0,0,.12);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.sidebar{background:rgba(8,14,25,.76);border-right-color:rgba(177,202,238,.15);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}
+.stat{background:linear-gradient(145deg,rgba(28,43,64,.72),rgba(12,21,35,.72));border-color:rgba(184,213,255,.17);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.empty{background:linear-gradient(135deg,rgba(20,39,61,.64),rgba(23,25,52,.52),rgba(12,43,47,.45));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.toolbar select,.mini{background:rgba(17,29,47,.76);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.hero{box-shadow:0 28px 85px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.2)}
+@media(max-width:760px){
+ .topbar{gap:12px;margin-bottom:20px;align-items:center}
+ .top-brand{gap:4px}
+ .top-brand-name{font-size:17px}
+ .top-brand .crumb{font-size:7px;letter-spacing:.7px;white-space:normal;max-width:165px;line-height:1.35}
+ .top-actions{flex:1}
+ .search{width:100%;min-width:0;padding:10px 11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
 \n</style></head>
 <body><div class="shell">
 <aside class="sidebar"><div class="brand" onclick="go('home')" style="cursor:pointer">mywatch<span>log</span><small style="font:500 9px 'DM Sans';color:#777;display:block;letter-spacing:2px;margin-top:4px">YOUR SCREEN LIFE, ORGANISED</small></div>
 <div class="eyebrow">Your space</div><nav class="nav" id="nav">
 <button data-page="discover"><span class="ico">⌕</span>Discover</button><button data-page="watchlist"><span class="ico">◷</span>Watchlist</button><button class="active" data-page="home"><span class="ico">⌂</span>Home</button><button data-page="watching"><span class="ico">◉</span>Watching</button><button data-page="watched"><span class="ico">✓</span>Watched</button><button data-page="favourites"><span class="ico">♡</span>Favourites</button>
 </nav><div class="side-bottom">A little home for everything you watch.<br>Built to keep your next story close.<br><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</div></aside>
-<main><div class="topbar"><div class="crumb" id="crumb">YOUR PERSONAL ENTERTAINMENT LIBRARY</div><div class="top-actions"><input class="search" id="search" placeholder="Search movies, anime, series…" aria-label="Search titles"><div class="avatar brand-avatar">MyWatchLog</div></div></div>
+<main><div class="topbar"><div class="top-brand"><div class="top-brand-name">MyWatch<span>Log</span></div><div class="crumb" id="crumb">YOUR PERSONAL ENTERTAINMENT LIBRARY</div></div><div class="top-actions"><input class="search" id="search" placeholder="Search movies, anime, series…" aria-label="Search titles"></div></div>
 <section id="homePage">
 <div class="hero"><div class="hero-copy"><div class="kicker">Your watch journey starts here</div><h1>One place for<br>every story.</h1><p>Keep track of the films, anime and series you love — and never lose your next watch again.</p><button class="btn primary" onclick="go('discover')">Explore titles ↗</button></div></div>
 <div class="stats"><div class="stat"><small>In your library</small><strong id="statTotal">0</strong></div><div class="stat"><small>Watched titles</small><strong id="statWatched">0</strong></div><div class="stat"><small>On your watchlist</small><strong id="statList">0</strong></div><div class="stat"><small>Your favourites</small><strong id="statFav">0</strong></div></div>

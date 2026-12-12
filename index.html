@@ -313,9 +313,60 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .toast{background:#bcefd5;color:#125b40}
 @media(max-width:760px){.sidebar{background:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.95);box-shadow:0 -10px 35px rgba(74,100,135,.12);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
-\n</style></head>
+\n/* Clean premium redesign */
+:root{--bg:#f3f6f8;--panel:#fff;--panel2:#f8fafb;--line:#e4eaf0;--text:#172536;--muted:#718096;--accent:#18865f;--accent2:#d9f3e6}
+html,body{background:#f3f6f8!important;color:#172536!important}
+body{background:linear-gradient(145deg,#f7f9fb 0%,#eef3f5 58%,#f5f8f7 100%)!important;background-attachment:fixed}
+body:before,body:after{content:none!important;display:none!important;animation:none!important}
+.shell{grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:rgba(255,255,255,.94)!important;border-right:1px solid #e5ebf0!important;box-shadow:5px 0 28px rgba(34,55,78,.035)!important;backdrop-filter:blur(18px)!important}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 38px!important;color:#172536!important;letter-spacing:-.4px}
+.brand-mark{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#172536;color:#fff;font:700 13px 'Space Grotesk';letter-spacing:-1px;box-shadow:0 5px 12px rgba(23,37,54,.14)}
+.brand-copy{display:flex;flex-direction:column;gap:4px}
+.brand-word{font:700 19px 'Space Grotesk';letter-spacing:-.9px;color:#172536;white-space:nowrap}
+.brand-dot{color:#1b9a6b}
+.brand-copy small{font:600 8px 'DM Sans';letter-spacing:1.35px;color:#8995a4}
+.top-brand-name{display:none!important}
+.crumb{color:#8491a1!important;letter-spacing:1.4px;font-size:10px}
+.nav{gap:6px}
+.nav button{color:#607084!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important;border-radius:11px!important;min-height:43px;transition:background .18s,color .18s}
+.nav button:hover{background:#f1f6f4!important;color:#187b59!important;transform:translateX(2px)!important}
+.nav button.active{background:#eaf5ef!important;color:#187b59!important;border-color:#dceee4!important;box-shadow:inset 3px 0 #18865f!important}
+.nav button[data-page=home],.nav button[data-page=home].active{background:#e5f4eb!important;color:#176d4e!important;border:1px solid #d5ecdf!important;box-shadow:none!important;transform:none!important}
+.side-bottom{color:#8b97a5!important;border-top-color:#e8edf1!important}
+main{padding-top:32px}
+.search{background:#fff!important;border:1px solid #e2e9ef!important;color:#26384b!important;box-shadow:0 3px 12px rgba(34,55,78,.035)!important;backdrop-filter:none!important}
+.search:focus{border-color:#83bea1!important;box-shadow:0 0 0 3px rgba(24,134,95,.08)!important}
+.avatar{background:#e6f3eb!important;color:#176d4e!important;box-shadow:none!important}
+.hero{border:0!important;border-radius:20px!important;box-shadow:0 16px 36px rgba(23,37,54,.13)!important;min-height:300px}
+.hero:after{display:none}
+.kicker{color:#bde98c!important}
+.stats{gap:13px}
+.stat{background:rgba(255,255,255,.9)!important;border:1px solid #e7edf1!important;border-radius:15px!important;box-shadow:0 5px 18px rgba(34,55,78,.04)!important;backdrop-filter:none!important}
+.stat:after{display:none}
+.stat:hover{transform:translateY(-2px)!important;border-color:#d2e8dc!important}
+.stat strong{color:#172536!important}
+.section-head h2,.page-title{color:#172536!important}
+.section-head p,.page-desc,.meta{color:#7c8998!important}
+.btn{background:#fff!important;border:1px solid #e2e9ef!important;color:#33465a!important;box-shadow:0 3px 10px rgba(34,55,78,.035)!important}
+.btn:hover{transform:translateY(-1px)!important;box-shadow:0 6px 15px rgba(34,55,78,.07)!important}
+.btn.primary{background:#18865f!important;border-color:#18865f!important;color:#fff!important;box-shadow:0 5px 14px rgba(24,134,95,.16)!important}
+.tab{background:#fff!important;border-color:#e3eaf0!important;color:#718096!important}
+.tab.active{background:#e6f4eb!important;border-color:#d5ebde!important;color:#176d4e!important;box-shadow:none!important}
+.toolbar select,.mini{background:#fff!important;border:1px solid #e2e9ef!important;color:#35475a!important;box-shadow:none!important;backdrop-filter:none!important}
+.mini:hover{border-color:#9bcab0!important;color:#176d4e!important}
+.poster{border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 8px 20px rgba(31,49,69,.11)!important}
+.movie:hover{transform:translateY(-3px)!important}
+.movie h3{color:#203247!important}
+.quick{background:rgba(23,37,54,.84)!important}
+.empty{background:rgba(255,255,255,.8)!important;border:1px dashed #dbe4ea!important;color:#788697!important;box-shadow:none!important;backdrop-filter:none!important}
+.empty b{color:#24364a!important}
+.toast{background:#172536!important;color:#fff!important}
+@media(max-width:760px){.shell{display:block}.sidebar{background:rgba(255,255,255,.96)!important;box-shadow:0 -5px 22px rgba(34,55,78,.07)!important}.brand{display:none!important}.nav button[data-page=home]{margin-top:0!important;min-height:54px!important;max-width:none!important}.nav button.active{box-shadow:inset 0 2px #18865f!important}.hero{min-height:260px!important;padding:23px!important}.stats{gap:9px}}
+@media(prefers-reduced-motion:reduce){.stat,.movie,.hero{animation:none!important;transition:none!important}}
+</style></head>
 <body><div class="shell">
-<aside class="sidebar"><div class="brand" onclick="go('home')" style="cursor:pointer"><span class="brand-my">My</span><span class="brand-w">W</span><span class="brand-rest">atchLog</span><small style="font:500 9px 'DM Sans';color:#777;display:block;letter-spacing:2px;margin-top:4px">YOUR SCREEN LIFE, ORGANISED</small></div>
+<aside class="sidebar"><div class="brand" onclick="go('home')" style="cursor:pointer"><span class="brand-mark">MW</span><span class="brand-copy"><span class="brand-word">MyWatchLog<span class="brand-dot">.</span></span><small>YOUR SCREEN LIFE, ORGANISED</small></span></div>
 <div class="eyebrow">Your space</div><nav class="nav" id="nav">
 <button data-page="discover"><span class="ico">⌕</span>Discover</button><button data-page="watchlist"><span class="ico">◷</span>Watchlist</button><button class="active" data-page="home"><span class="ico">⌂</span>Home</button><button data-page="watching"><span class="ico">◉</span>Watching</button><button data-page="watched"><span class="ico">✓</span>Watched</button><button data-page="favourites"><span class="ico">♡</span>Favourites</button>
 </nav><div class="side-bottom">A little home for everything you watch.<br>Built to keep your next story close.<br><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</div></aside>

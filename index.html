@@ -235,8 +235,40 @@ background-size:180% 180%,100% 100%;animation:auroraSheen 24s ease-in-out infini
 <section id="otherPage" class="hidden"><div class="kicker">MYWATCHLOG / LIBRARY</div><h1 class="page-title" id="pageTitle">Discover</h1><p class="page-desc" id="pageDesc">Find your next favourite story.</p><div id="filters" class="toolbar"><select id="typeFilter"><option value="all">All types</option><option value="movie">Movies</option><option value="tv">Series & anime</option></select><select id="sortFilter" aria-label="Sort titles"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option></select><select id="genreFilter" aria-label="Filter by genre"><option value="all">All genres</option><option value="28">Action</option><option value="12">Adventure</option><option value="16">Animation</option><option value="35">Comedy</option><option value="80">Crime</option><option value="18">Drama</option><option value="14">Fantasy</option><option value="27">Horror</option><option value="10749">Romance</option><option value="878">Sci-fi</option><option value="53">Thriller</option></select><input id="yearFilter" type="number" inputmode="numeric" min="1900" max="2099" placeholder="Year" aria-label="Filter by release year" style="width:88px;background:rgba(17,29,47,.76);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:11px"><select id="ratingFilter" aria-label="Minimum rating"><option value="0">Any rating</option><option value="6">6+ rating</option><option value="7">7+ rating</option><option value="8">8+ rating</option></select></div><div class="tabs" id="discoverTabs"><button class="tab active" data-kind="all">All</button><button class="tab" data-kind="movie">Movies</button><button class="tab" data-kind="tv">TV & web series</button><button class="tab" data-kind="anime">Anime</button></div><div class="grid" id="pageGrid" style="margin-top:20px"></div></section>
 </main></div><div id="toast" class="toast hidden"></div>
 <script>
-const KEY='mywatchlog_v1';let library=JSON.parse(localStorage.getItem(KEY)||'{}');let page='home',discoverKind='all',cache=[],searchTimer;
-const $=id=>document.getElementById(id);const save=()=>{localStorage.setItem(KEY,JSON.stringify(library));stats()};
+const KEY='mywatchlog_v1';let recoveryBackup=null;
+function loadLibrary(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return {};
+  const parsed=JSON.parse(raw);
+  if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))return parsed;
+  recoveryBackup=raw;
+  console.warn('MyWatchLog: saved library data was not a valid object. Starting with an empty library; the original value will be backed up on the next save.');
+  return {};
+ }catch(error){
+  try{recoveryBackup=localStorage.getItem(KEY)}catch(storageError){console.warn('MyWatchLog: browser storage could not be read.',storageError)}
+  console.warn('MyWatchLog: could not load saved library data. Starting with an empty library.',error);
+  return {};
+ }
+}
+let library=loadLibrary(),page='home',discoverKind='all',cache=[],searchTimer;
+const $=id=>document.getElementById(id);
+const save=()=>{
+ try{
+  if(recoveryBackup!==null){
+   const backupKey=KEY+'_recovery_backup';
+   if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,recoveryBackup);
+   recoveryBackup=null;
+  }
+  localStorage.setItem(KEY,JSON.stringify(library));
+  stats();
+  return true;
+ }catch(error){
+  console.warn('MyWatchLog: could not save the library. Browser storage may be unavailable or full.',error);
+  toast('Could not save changes. Check browser storage settings or available space.');
+  return false;
+ }
+};
 const titleOf=x=>x.title||x.name||'Untitled';const yearOf=x=>(x.release_date||x.first_air_date||'').slice(0,4);const img=x=>x.poster_path?'https://image.tmdb.org/t/p/w500'+x.poster_path:'';
 function stats(){const all=Object.values(library);$('statTotal').textContent=all.length;$('statWatched').textContent=all.filter(x=>x.status==='watched').length;$('statList').textContent=all.filter(x=>x.status==='watchlist').length;$('statFav').textContent=all.filter(x=>x.fav).length}
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),1900)}
